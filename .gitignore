@@ -1,0 +1,11 @@
+.DS_Store
+.vscode/
+rendu/
+success/
+traces/
+.system/a.out
+.system/a.out.dSYM/
+.system/grading/
+.system/exam_token/
+*.o
+a.out
