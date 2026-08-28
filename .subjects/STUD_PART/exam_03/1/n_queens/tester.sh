@@ -62,3 +62,4 @@ echo "Testing n=8..."
 [ $(wc -l < out.txt) -ne 92 ] && echo "FAIL n=8" && exit 1
 
 echo "PASSED 🎉"
+exit 0

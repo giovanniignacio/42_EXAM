@@ -13,9 +13,10 @@ void exam::success_ex(bool force)
 {
     // insert current_ex in lvl_ex
     lvl_ex.insert(std::pair<int, exercise>(current_ex->get_lvl(), *current_ex));
-    // insert the success exercise into file .system/exam_token/success_ex
+    // insert the success exercise into file success/success_ex
     if (!force)
     {
+        system("mkdir -p success");
         std::ofstream file;
         file.open("success/success_ex", std::ios::app);
         file << current_ex->get_name() << std::endl;
@@ -159,15 +160,48 @@ void exam::grade_request(bool i)
         }
     }
 
-    if (!file_exists(".system/grading/tester.sh"))
+    if (student)
     {
-        std::cout << "Error: Unable to find grading script for this exercise, it's coming soon. You can use \"force_success\" to pass this ex." << std::endl;
-        return;
+        if (!file_exists(get_path() + "tester.sh"))
+        {
+            std::cout << "Error: Unable to find grading script for this exercise, it's coming soon. You can use \"force_success\" to pass this ex." << std::endl;
+            return;
+        }
+    }
+    else
+    {
+        if (!file_exists(".system/grading/tester.sh"))
+        {
+            std::cout << "Error: Unable to find grading script for this exercise, it's coming soon. You can use \"force_success\" to pass this ex." << std::endl;
+            return;
+        }
     }
 
-    system("bash .system/grading/tester.sh");
+    int tester_ret;
+    // Detect new-format testers by checking if they reference colors.sh.
+    // New-format testers use exit 0/1 and must run from their original subject directory.
+    // Old-format testers explicitly cd into .system/grading/ in their script body.
+    bool new_format = (system("grep -q 'colors.sh' .system/grading/tester.sh 2>/dev/null") == 0);
+    if (student || new_format)
+    {
+        // New-format testers run from their original subject directory so that relative paths
+        // like '../../../../rendu/' and '../../../main/colors.sh' resolve correctly.
+        std::string tester_dir = get_path();
+        std::string cmd = "cd \"" + tester_dir + "\" && bash tester.sh";
+        tester_ret = system(cmd.c_str());
+    }
+    else
+    {
+        // Old-format PISCINE_PART testers run from project root; they internally cd to .system/grading/
+        // and create a 'passed' file there to signal success.
+        tester_ret = system("bash .system/grading/tester.sh");
+    }
 
-    if (file_exists(".system/grading/passed"))
+    // Old-format testers signal success by creating a '.system/grading/passed' file.
+    // New-format testers signal success via exit code 0.
+    bool tester_passed = file_exists(".system/grading/passed") || (WIFEXITED(tester_ret) && WEXITSTATUS(tester_ret) == 0);
+
+    if (tester_passed)
     {
         success_ex(0);
     }

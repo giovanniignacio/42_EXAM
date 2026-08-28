@@ -160,6 +160,12 @@ echo -n "OVERALL RESULT: "
 if [ "$has_leaks" = false ] && [ "$has_errors" = false ] && [ "$output_match" = true ]; then
     echo -e "${GREEN}✅ ALL TESTS PASSED!${NC}"
     echo -e "${GREEN}Your polyset implementation is clean!${NC}"
+    echo "======================================="
+    
+    # Cleanup temporary files
+    rm -f ref_polyset user_polyset ref_output.txt user_output.txt
+    rm -rf "$TMP_USER"
+    exit 0
 else
     echo -e "${RED}❌ ISSUES DETECTED!${NC}"
     echo -e "${YELLOW}Summary of errors:${NC}"
@@ -172,12 +178,10 @@ else
     if [ "$output_match" = false ]; then
         echo -e "${RED}  → Output does not match reference solution.${NC}"
     fi
+    echo "======================================="
+    
+    # Cleanup temporary files
+    rm -f ref_polyset user_polyset ref_output.txt user_output.txt
+    rm -rf "$TMP_USER"
+    exit 1
 fi
-echo "======================================="
-
-# Wait for user to press enter before continuing
-read -rp "Press enter to continue..." dummy
-
-# Cleanup temporary files
-rm -f ref_polyset user_polyset ref_output.txt user_output.txt
-rm -rf "$TMP_USER"

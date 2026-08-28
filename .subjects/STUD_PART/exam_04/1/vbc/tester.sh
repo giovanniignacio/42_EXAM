@@ -88,6 +88,8 @@ rm -f ref usr out_usr.txt out_ref.txt
 echo
 if [ $pass_count -eq ${#tests[@]} ]; then
     echo "${GREEN}ALL TESTS PASSED 🎉${RESET}"
+    exit 0
 else
     echo "${RED}$(( ${#tests[@]} - pass_count )) TEST(S) FAILED ❌${RESET}"
+    exit 1
 fi

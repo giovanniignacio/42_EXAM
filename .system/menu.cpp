@@ -245,7 +245,7 @@ int exam::stud_or_swim(void)
         if (choice == "3")
         {
             settings_menu();
-            std::cin.ignore();
+            // no cin.ignore() needed: settings_menu now uses getline (no leftover newline)
         }
         else if (choice != "1" && choice != "2" )
             choice = "-1";
@@ -274,12 +274,12 @@ void exam::settings_menu(void)
         std::cout << LIME << BOLD << " ON" << RESET << std::endl;
     else
         std::cout << RED << BOLD << " OFF" << RESET << std::endl;
-    std::cin >> input;
+    std::cout << std::endl << "    Enter choice: ";
+    if (!std::getline(std::cin, input))
+        sigd();
     if (input == "1")
-    {
         setting_dse = !setting_dse;
-    }
-    if (input == "2")
+    else if (input == "2")
         setting_dcc = !setting_dcc;
     }
     std::cout << REMOVE_LINE << RESET << WHITE << BOLD << "Save settings..." << std::endl;

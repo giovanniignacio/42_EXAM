@@ -134,6 +134,7 @@ fi
 # Print errors only if something failed
 if [ "$all_passed" = true ]; then
     echo -e "${GREEN}✅ ALL TESTS PASSED!${NC}"
+    exit 0
 else
     echo "======================================="
     echo -e "${YELLOW}Detailed Issues:${NC}"
@@ -148,4 +149,5 @@ else
     [ -n "$has_leaks" ] && echo -e "${RED}→ Memory leaks detected${NC}"
     [ -n "$has_errors" ] && echo -e "${RED}→ Valgrind errors detected${NC}"
     echo "======================================="
+    exit 1
 fi

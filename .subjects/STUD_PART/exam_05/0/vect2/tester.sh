@@ -151,6 +151,8 @@ echo -n "OVERALL RESULT: "
 if [ "$has_leaks" = false ] && [ "$has_errors" = false ] && [ "$output_match" = true ]; then
     echo -e "${GREEN}✅ ALL TESTS PASSED!${NC}"
     echo -e "${GREEN}Your vect2 implementation is clean!${NC}"
+    echo "======================================="
+    exit 0
 else
     echo -e "${RED}❌ ISSUES DETECTED!${NC}"
     echo -e "${YELLOW}Summary of errors:${NC}"
@@ -163,9 +165,6 @@ else
     if [ "$output_match" = false ]; then
         echo -e "${RED}  → Output does not match reference solution.${NC}"
     fi
+    echo "======================================="
+    exit 1
 fi
-echo "======================================="
-
-# Wait for user to press enter before continuing
-read -rp "Press enter to continue..." dummy
-

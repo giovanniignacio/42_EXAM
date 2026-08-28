@@ -5,6 +5,8 @@ void exam::store_data()
 {
     std::ofstream file;
 
+    // Ensure the exam_token directory exists (it's in .gitignore so may not exist on fresh clone)
+    system("mkdir -p .system/exam_token");
     file.open(".system/exam_token/current_token.txt");
     file << get_start_time() << std::endl;
     file << get_end_time() << std::endl;
@@ -139,6 +141,7 @@ void exam::load_settings(void)
 // ==> Save setting_dse bool into .settings file
 void exam::save_settings(void)
 {
+    system("mkdir -p .system/exam_token");
     std::ofstream file(".system/exam_token/.settings");
     if (file.is_open())
     {

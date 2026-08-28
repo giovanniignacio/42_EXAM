@@ -164,7 +164,10 @@ fi
 echo "======================================="
 if [ "$tests_passed" = true ]; then
     echo -e "${GREEN}✅ ALL TESTS PASSED!${NC}"
+    echo "======================================="
+    exit 0
 else
     echo -e "${RED}❌ SOME TESTS FAILED!${NC}"
+    echo "======================================="
+    exit 1
 fi
-echo "======================================="

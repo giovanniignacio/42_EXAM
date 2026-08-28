@@ -169,7 +169,7 @@ fi
 echo "======================================="
 
 # Wait for user to press enter before continuing
-read -rp "Press enter to continue..." dummy
+exit 0
 
 # Cleanup temporary files
 rm -f ref_ft_popen user_ft_popen user_main.c user_ft_popen.c ref_output.txt user_output.txt

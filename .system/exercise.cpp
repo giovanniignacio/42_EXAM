@@ -48,11 +48,21 @@ bool exam::prepare_current_ex(void)
     system("mkdir subjects 2> /dev/null");
     system("mkdir .system/grading 2> /dev/null");
 
-    // copy all the files in the current get_path() + attachment/* to the subjects directory
-    std::string cmd_system_call = "cp -r " + get_path() + "/attachment/*" + " subjects/";
-    system(cmd_system_call.c_str());
+    std::string cmd_system_call;
+    if (student)
+    {
+        // STUD_PART exercises: subject is 'sub.txt' in the exercise directory
+        cmd_system_call = "cp " + get_path() + "sub.txt subjects/subject.en.txt 2>/dev/null";
+        system(cmd_system_call.c_str());
+    }
+    else
+    {
+        // PISCINE_PART exercises: subject is in 'attachment/' subdirectory
+        cmd_system_call = "cp -r " + get_path() + "/attachment/* subjects/ 2>/dev/null";
+        system(cmd_system_call.c_str());
+    }
 
-    // copy all the files in the current get_path() without the attachment folder to the .system/grading/ directory
+    // copy all the files in the current get_path() to the .system/grading/ directory
     cmd_system_call = "cp " + get_path() + "* .system/grading/ >/dev/null 2>&1";
     system(cmd_system_call.c_str());
 
