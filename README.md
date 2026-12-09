@@ -1,60 +1,84 @@
-# 42_EXAM v2
-### Made by : [mmheidat](https://github.com/mmheidat)
-## All 42 exams auto-correct, to practice.
-## ExamRank02, 03, 04, 05, 06 & PiscineExam
+# 42_EXAM v2 — versão em português
+### Versão adaptada por [giovanniignacio](https://github.com/giovanniignacio)
+### Projeto original: [mmheidat/42_EXAM](https://github.com/mmheidat/42_EXAM)
 
-#### Disclaimer: This project is not made by 42School, it's not identical to the proposed exams and does not reflect your exams at 42.
+## Simulador dos exames da 42 com correção automática, para treinar.
+## Piscine: Exam Week 00, 01, 02 e Exam Final
 
------
-
-### [INFO] This project is available on MAC and LINUX (the real exam will be on Linux), and supports Windows via WSL.
+#### Aviso: este projeto não é feito pela 42 School. Os exercícios não são idênticos aos dos exames oficiais e não refletem a sua prova real na 42.
 
 -----
 
-## Practice for the 42 exam
+### [INFO] Funciona em MAC e LINUX (o exame real é em Linux) e no Windows via WSL.
 
-- [x] Custom Subjects & Pools
-- [x] Subject drawn at random 
-- [x] Exponential waiting for a correction
-- [x] Automatic correction (without internet) 
-- [x] Traceback available 
+-----
 
-## How to Run the Exam Simulator
+## O que esta versão tem
 
-To launch the 42_EXAM project, simply clone the repository and use `make`:
+- [x] Enunciados em **português** (`subject.pt.txt`) para todos os exercícios da Piscine
+- [x] Novo **Exam Week 00**, com exercícios de nível inicial
+- [x] Níveis reorganizados por ordem de dificuldade e novos exercícios (ft_putchar, ft_strlen, ft_swap, ft_add, occ_a...)
+- [x] Verificação de **norminette** e de **funções proibidas** antes da correção
+- [x] Mensagens de erro do `traceback` em português
+- [x] Exam Final com 8 horas de prova (exames semanais com 4 horas)
+- [x] Funciona **sem internet**: nenhuma telemetria ou dado é enviado
+- [x] Correção de bugs do projeto original (ft_strdup, testers de ft_split e flood_fill)
+
+E o que já existia no original:
+
+- [x] Enunciado sorteado aleatoriamente
+- [x] Tempo de espera crescente entre correções
+- [x] Correção automática
+- [x] Traceback com o resultado dos testes
+
+## Como usar
+
+Clone o repositório e rode `make`:
 
 ```bash
-git clone https://github.com/mmheidat/42_EXAM.git
+git clone https://github.com/giovanniignacio/42_EXAM.git
 cd 42_EXAM
 make
 ```
 
-Once the menu appears, you can select whether you want to practice the **Piscine Part** (Weeks 1, 2, or Final Exam) or the **Student Part** (Exam Ranks 02 through 06). 
+No menu, escolha a **Piscine Part** e o exame: Week 00, Week 01, Week 02 ou Final.
 
-During the exam, follow the instructions provided by the shell. Write your solution in the `rendu/` directory, and when you are ready, type `grademe` to test your assignment!
+Durante a prova:
 
-# CHEAT codes :
-(These do not work in the real exam at 42!)
-   
-**remove_grade_time** : Removes the cooldown time between grading attempts.
-**force_success** : Forces an exercise to pass automatically.
-**new_ex** : Generates a new exercise on the same level.
-   
-# RGPD Information (Privacy) :
-Some data may be collected for the sole purpose of improving the service, for example to check if an error is coming from the student and not from the program. 
-The data that can be collected are : 
-- The host name of your machine.
-- The exam number you choose.
-- Name of exercise, fail or success, current assignment and level.
+1. O enunciado sorteado aparece na pasta `subjects/`:
+   - `subjects/subject.en.txt`: original em inglês
+   - `subjects/subject.pt.txt`: versão em português
+2. Crie a pasta do exercício dentro de `rendu/` e escreva sua solução nela (exemplo: `rendu/ft_strlen/ft_strlen.c`).
+3. Quando terminar, digite `grademe` no simulador para corrigir.
+4. Se errar, veja o motivo no arquivo `traceback`.
 
-# Disclaimer for 42 staff :
+## Opções
 
-This project is not identical to the proposed exams and does not reflect the 42 official exam. 
-It is only meant to help 42 students train on exercises. It works simply by doing a DIFF on both versions. 
-This project has been created with the sole purpose of helping students to understand their mistakes and improve themselves. It is completely free and open-source. 
+Defina estas variáveis de ambiente antes de rodar `make`:
 
-# Your help is welcome
+| Variável | O que faz |
+|---|---|
+| `EXAM_TIME=<minutos>` | Muda a duração da prova (ex.: `EXAM_TIME=60 make`) |
+| `EXAM_NO_NORM=1` | Não verifica a norminette |
+| `EXAM_NO_FORBIDDEN=1` | Não verifica funções proibidas |
 
-If you have any problem with any test, please create an "Issue" on [my GitHub repository](https://github.com/mmheidat), it will only take 3 minutes of your time and it will help make the tests more accurate.
+## Cheat codes
+(Não funcionam no exame real da 42!)
 
-Remember that if you encounter an error, you're probably not the only one and your "Issue" will surely help other people.
+**remove_grade_time**: remove o tempo de espera entre as correções.
+**force_success**: aprova o exercício atual automaticamente.
+**new_ex**: sorteia outro exercício do mesmo nível.
+
+## Privacidade
+
+Nesta versão, todo envio de dados foi **desativado**: telemetria, relatório de erros, lista VIP, QR code e atualização automática (`git pull`). O simulador funciona totalmente offline.
+
+## Aviso para a equipe da 42
+
+Este projeto não é idêntico aos exames propostos e não reflete o exame oficial da 42. Ele existe apenas para ajudar os estudantes a treinar. A correção é feita comparando (DIFF) a saída da sua solução com a de uma solução de referência. O projeto é gratuito e open-source.
+
+## Créditos
+
+Todo o simulador foi criado por [mmheidat](https://github.com/mmheidat). Esta versão traduz os enunciados, reorganiza os exercícios e acrescenta as verificações descritas acima.
+
+Se encontrar um problema em algum teste, abra uma *Issue* neste repositório.
