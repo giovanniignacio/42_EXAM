@@ -1,0 +1,34 @@
+Nome do exercício : brackets
+Arquivos esperados : *.c *.h
+Funções permitidas : write
+--------------------------------------------------------------------------------
+
+Escreva um programa que receba um número indefinido de strings como argumentos.
+Para cada argumento, o programa imprime na saída padrão "OK" seguido de uma
+quebra de linha (\n) se a expressão estiver corretamente delimitada (com os
+parênteses/colchetes/chaves balanceados); caso contrário, imprime "Error"
+seguido de uma quebra de linha (\n).
+
+Os símbolos considerados como 'brackets' são os parênteses '(' e ')', os
+colchetes '[' e ']' e as chaves '{' e '}'. Todos os outros símbolos são
+simplesmente ignorados.
+
+Um bracket de abertura deve sempre ser fechado pelo bracket de fechamento
+correspondente, na ordem correta. Uma string que não contém nenhum bracket é
+considerada uma string corretamente delimitada.
+
+Se não houver argumentos, o programa deve imprimir apenas uma quebra de
+linha (\n).
+
+Exemplos:
+
+$> ./brackets '(johndoe)' | cat -e
+OK$
+$> ./brackets '([)]' | cat -e
+Error$
+$> ./brackets '' '{[(0 + 0)(1 + 1)](3*(-1)){()}}' | cat -e
+OK$
+OK$
+$> ./brackets | cat -e
+$
+$>

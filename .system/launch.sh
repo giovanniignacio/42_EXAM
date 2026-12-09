@@ -63,7 +63,7 @@ if [ "$1" != "gradejustinstall" ]; then
         echo -ne "✗$RESET Checking server availability$WHITE$BOLD\n"
         echo -ne "  ➫ Local launch\n\n"
     else
-        git pull >/dev/null 2>&1 &
+        : # git pull automatico desativado (atualize manualmente)
         printf "$LINE_UP$CLEAR_LINE$RED"
         # clear
         printf "$GREEN$BOLD"
@@ -189,7 +189,7 @@ while [ ! -f .system/a.out ]; do
                 printf "$WHITE$BOLD"
                 echo ""
                 echo "Thanks for your contribution !"
-                curl -X POST -F "user=$LOGNAME" -F "os=$(uname)" -F "using=42_EXAM_compil_error" -F "fail=$sending" "https://user.grademe.fr/indexerror.php" >/dev/null 2>&1
+                : # envio de erro desativado
                 exit 0
             fi
         fi

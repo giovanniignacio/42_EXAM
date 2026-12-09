@@ -1,0 +1,11 @@
+Nome do exercício : rev_int_tab
+Arquivos esperados : rev_int_tab.c
+Funções permitidas : None
+--------------------------------------------------------------------------------
+
+Escreva uma função que inverte um array de inteiros dado ("in place", ou seja,
+no próprio array).
+
+Ela deve ser declarada da seguinte forma:
+
+void	rev_int_tab(int *tab, int size);

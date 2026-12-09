@@ -1,0 +1,13 @@
+Nome do exercício : maff_revalpha
+Arquivos esperados : maff_revalpha.c
+Funções permitidas : write
+--------------------------------------------------------------------------------
+
+Escreva um programa que exibe o alfabeto em ordem inversa, com as letras de
+posição par em maiúsculas e as de posição ímpar em minúsculas, seguido de uma
+quebra de linha (\n).
+
+Exemplo:
+
+$> ./maff_revalpha | cat -e
+zYxWvUtSrQpOnMlKjIhGfEdCbA$

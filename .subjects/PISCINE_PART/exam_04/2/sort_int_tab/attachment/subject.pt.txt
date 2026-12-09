@@ -1,0 +1,15 @@
+Nome do exercício : sort_int_tab
+Arquivos esperados : sort_int_tab.c
+Funções permitidas :
+--------------------------------------------------------------------------------
+
+Escreva a seguinte função:
+
+void sort_int_tab(int *tab, unsigned int size);
+
+Ela deve ordenar (in-place, ou seja, no próprio array) o array de int 'tab', que
+contém exatamente 'size' elementos, em ordem crescente.
+
+Valores duplicados devem ser preservados.
+
+A entrada é sempre coerente.

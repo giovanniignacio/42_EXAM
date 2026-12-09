@@ -9,3 +9,5 @@ traces/
 .system/exam_token/
 *.o
 a.out
+traceback
+/subjects/

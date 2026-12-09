@@ -1,0 +1,26 @@
+Nome do exercício : rstr_capitalizer
+Arquivos esperados : rstr_capitalizer.c
+Funções permitidas : write
+--------------------------------------------------------------------------------
+
+Escreva um programa que recebe uma ou mais strings e, para cada argumento, coloca
+o último caractere de cada palavra (se for uma letra) em maiúscula e o restante
+em minúsculas, e então exibe o resultado seguido de um \n.
+
+Uma palavra é uma parte da string delimitada por espaços/tabulações ou pelo
+início/fim da string. Se uma palavra tiver uma única letra, ela deve ficar em
+maiúscula.
+
+Se não houver parâmetros, exiba \n.
+
+Exemplos:
+
+$> ./rstr_capitalizer | cat -e
+$
+$> ./rstr_capitalizer "Premier PETIT TesT" | cat -e
+premieR petiT tesT$
+$> ./rstr_capitalizer "DeuxiEmE tEST uN PEU moinS  facile" "   attention C'EST pas dur QUAND mEmE" "ALLer UN DeRNier 0123456789pour LA rouTE    E " | cat -e
+deuxiemE tesT uN peU moinS  facilE$
+   attentioN c'esT paS duR quanD memE$
+alleR uN dernieR 0123456789pouR lA routE    E $
+$>

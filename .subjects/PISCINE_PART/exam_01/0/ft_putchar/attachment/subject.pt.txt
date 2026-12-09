@@ -1,0 +1,11 @@
+Nome do exercício : ft_putchar
+Arquivos esperados : ft_putchar.c
+Funções permitidas : write
+--------------------------------------------------------------------------------
+
+Escreva uma função que exibe o caractere passado como parâmetro na saída
+padrão.
+
+Sua função deve ser declarada da seguinte forma:
+
+void	ft_putchar(char c);

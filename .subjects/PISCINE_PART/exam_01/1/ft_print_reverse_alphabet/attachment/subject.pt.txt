@@ -1,0 +1,11 @@
+Nome do exercício : ft_print_reverse_alphabet
+Arquivos esperados : ft_print_reverse_alphabet.c
+Funções permitidas : write
+--------------------------------------------------------------------------------
+
+Escreva uma função que exibe o alfabeto em letras minúsculas, em uma única linha,
+em ordem decrescente, começando por 'z'.
+
+Sua função deve ser declarada da seguinte forma:
+
+void	ft_print_reverse_alphabet(void);

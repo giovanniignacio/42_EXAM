@@ -1,0 +1,42 @@
+Nome do exercício : checkmate
+Arquivos esperados : *.c, *.h
+Funções permitidas : write, malloc, free
+--------------------------------------------------------------------------------
+
+Escreva um programa que receba as linhas de um tabuleiro de xadrez como
+argumentos e verifique se o seu Rei (King) está em posição de xeque.
+
+O xadrez é jogado em um tabuleiro, um tabuleiro quadrado com 8 casas de lado,
+com peças específicas sobre ele: Rei (King), Dama (Queen), Bispo (Bishop),
+Cavalo (Knight), Torre (Rook) e Peões (Pawns).
+Neste exercício, você jogará apenas com Peões, Bispos, Torres e Dama...
+e, obviamente, um Rei.
+
+Cada peça tem um modo específico de movimento, e todos os padrões de captura
+estão detalhados no arquivo examples.txt.
+
+Uma peça só pode capturar a primeira peça inimiga que encontrar em seus padrões
+de captura.
+
+O tabuleiro tem tamanho variável, mas continuará sendo um quadrado. Há apenas um
+Rei, e todas as outras peças estão contra ele. Todos os outros caracteres, exceto
+os usados para as peças, são considerados casas vazias.
+
+O Rei é considerado em posição de xeque quando alguma outra peça inimiga pode
+capturá-lo. Nesse caso, você imprimirá "Success" na saída padrão seguido de uma
+quebra de linha (\n); caso contrário, imprimirá "Fail" seguido de uma quebra de
+linha (\n).
+
+Se não houver argumentos, o programa imprimirá apenas uma quebra de linha (\n).
+
+Exemplos:
+
+$> ./chessmate '..' '.K' | cat -e
+Fail$
+$> ./chessmate 'R...' '.K..' '..P.' '....' | cat -e
+Success$
+$> ./chessmate 'R...' 'iheK' '....' 'jeiR' | cat -e
+Success$
+$> ./chessmate | cat -e
+$
+$>

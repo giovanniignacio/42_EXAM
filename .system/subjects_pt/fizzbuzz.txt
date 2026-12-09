@@ -1,0 +1,38 @@
+Nome do exercício : fizzbuzz
+Arquivos esperados : fizzbuzz.c
+Funções permitidas : write
+--------------------------------------------------------------------------------
+
+Escreva um programa que imprima os números de 1 a 100, cada um separado por uma
+quebra de linha (\n).
+
+Se o número for múltiplo de 3, ele imprime 'fizz' no lugar.
+
+Se o número for múltiplo de 5, ele imprime 'buzz' no lugar.
+
+Se o número for múltiplo de 3 e também de 5, ele imprime 'fizzbuzz' no lugar.
+
+Exemplo:
+
+$>./fizzbuzz
+1
+2
+fizz
+4
+buzz
+fizz
+7
+8
+fizz
+buzz
+11
+fizz
+13
+14
+fizzbuzz
+[...]
+97
+98
+fizz
+buzz
+$>

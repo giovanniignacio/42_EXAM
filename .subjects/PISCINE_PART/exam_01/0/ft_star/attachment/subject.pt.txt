@@ -1,0 +1,10 @@
+Nome do exercício : ft_star
+Arquivos esperados : ft_star.c
+Funções permitidas : write
+--------------------------------------------------------------------------------
+
+Escreva uma função que exibe sete caracteres '*' em uma única linha, seguidos de uma quebra de linha (\n). Ela também é conhecida como seven_star.
+
+Sua função deve ser declarada da seguinte forma:
+
+void	ft_star(void);

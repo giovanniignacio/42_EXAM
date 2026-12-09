@@ -1,0 +1,32 @@
+Nome do exercício : biggest_pal
+Arquivos esperados : *.c, *.h
+Funções permitidas : write
+--------------------------------------------------------------------------------
+
+Escreva um programa chamado biggest_pal que receba uma string como argumento e
+imprima o maior palíndromo contido nessa string, seguido de uma quebra de
+linha (\n).
+
+Essa string contém apenas caracteres minúsculos.
+
+Se houver dois palíndromos do mesmo tamanho, você deve imprimir o último.
+
+Se houver mais ou menos de 1 argumento, seu programa deve imprimir apenas uma
+quebra de linha (\n).
+
+Exemplos:
+
+$> biggest_pal "abcba"
+abcba
+$> biggest_pal "aaaaaaaaaabbcbbaaaa"
+aaaabbcbbaaaa
+$> biggest_pal "aooibdaoiwhoihwdoinzeldaisaboyobasiadlezfdsfnslk"
+zeldaisaboyobasiadlez
+$> biggest_pal "aeibaabaammaabaalek"
+aabaammaabaa
+$> biggest_pal abeb qpinqwjobo qkmnwoiq
+
+$> biggest_pal
+
+$>
+

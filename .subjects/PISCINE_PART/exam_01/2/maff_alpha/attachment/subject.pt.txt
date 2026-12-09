@@ -1,0 +1,12 @@
+Nome do exercício : maff_alpha
+Arquivos esperados : maff_alpha.c
+Funções permitidas : write
+--------------------------------------------------------------------------------
+
+Escreva um programa que exibe o alfabeto, com as letras de posição par em
+maiúsculas e as de posição ímpar em minúsculas, seguido de uma quebra de linha (\n).
+
+Exemplo:
+
+$> ./maff_alpha | cat -e
+aBcDeFgHiJkLmNoPqRsTuVwXyZ$

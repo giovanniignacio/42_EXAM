@@ -66,6 +66,8 @@ public:
     void success_ex(bool force);
     void explanation(void);
     int get_exam_number(void);
+    std::string piscine_dir(void);
+    std::string exam_label(void);
     int get_lvl(void);
     int get_potential_points(int lvl);
     void store_data();

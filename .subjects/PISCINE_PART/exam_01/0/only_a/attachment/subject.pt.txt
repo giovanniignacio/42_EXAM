@@ -1,0 +1,6 @@
+Nome do exercício : only_a
+Arquivos esperados : only_a.c
+Funções permitidas : write
+--------------------------------------------------------------------------------
+
+Escreva um programa que exibe um caractere 'a' na saída padrão.

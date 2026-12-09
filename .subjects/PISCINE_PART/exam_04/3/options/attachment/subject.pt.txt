@@ -1,0 +1,34 @@
+Nome do exercício : options
+Arquivos esperados : *.c *.h
+Funções permitidas : write
+--------------------------------------------------------------------------------
+
+Escreva um programa que recebe um número indefinido de argumentos que podem ser
+considerados como opções e escreve na saída padrão uma representação dessas
+opções como grupos de bytes, seguida de uma quebra de linha (\n).
+
+Uma opção é um argumento que começa com '-' e possui vários caracteres,
+que podem ser: abcdefghijklmnopqrstuvwxyz
+
+Todas as opções são armazenadas em um único int, e cada opção representa um bit
+desse int, devendo ser armazenadas assim:
+
+00000000 00000000 00000000 00000000
+******zy xwvutsrq ponmlkji hgfedcba
+
+Executar o programa sem argumentos ou com a flag '-h' ativada deve imprimir
+um uso (usage) na saída padrão, como mostrado nos exemplos a seguir.
+
+Uma opção inválida deve imprimir "Invalid Option" seguido de uma quebra de linha (\n).
+
+Exemplos:
+$>./options
+options: abcdefghijklmnopqrstuvwxyz
+$>./options -abc -ijk
+00000000 00000000 00000111 00000111
+$>./options -z
+00000010 00000000 00000000 00000000
+$>./options -abc -hijk
+options: abcdefghijklmnopqrstuvwxyz
+$>./options -%
+Invalid Option

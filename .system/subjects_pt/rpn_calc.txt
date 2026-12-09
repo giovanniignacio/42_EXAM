@@ -1,0 +1,50 @@
+Nome do exercício : rpn_calc
+Arquivos esperados : *.c, *.h 
+Funções permitidas : atoi, printf, write, malloc, free
+--------------------------------------------------------------------------------
+
+Escreva um programa que recebe como primeiro argumento uma string contendo uma
+equação escrita em Notação Polonesa Reversa (RPN), avalia a equação e imprime o
+resultado na saída padrão, seguido de uma quebra de linha (\n).
+
+A Notação Polonesa Reversa é uma notação matemática na qual todo operador vem
+depois de todos os seus operandos. Em RPN, cada operador encontrado avalia os
+2 operandos anteriores, e o resultado dessa operação passa a ser o primeiro dos
+dois operandos do operador seguinte. Operandos e operadores devem estar
+separados por pelo menos um espaço.
+
+Você deve implementar os seguintes operadores: "+", "-", "*", "/" e "%".
+
+Se a string não for válida ou se não houver exatamente um argumento, você deve
+imprimir "Error" na saída padrão, seguido de uma quebra de linha (\n).
+
+Todos os operandos fornecidos devem caber em um "int".
+
+Exemplos de fórmulas convertidas para RPN:
+
+3 + 4                   >>    3 4 +
+((1 * 2) * 3) - 4       >>    1 2 * 3 * 4 -  ou  3 1 2 * * 4 -
+50 * (5 - (10 / 9))     >>    5 10 9 / - 50 *
+
+Veja como avaliar uma fórmula em RPN:
+
+1 2 * 3 * 4 -
+2 3 * 4 -
+6 4 -
+2
+
+Ou:
+
+3 1 2 * * 4 -
+3 2 * 4 -
+6 4 -
+2
+
+Exemplos:
+
+$> ./rpn_calc "1 2 * 3 * 4 +" | cat -e
+10$
+$> ./rpn_calc "1 2 3 4 +" | cat -e
+Error$
+$> ./rpn_calc |cat -e
+Error$

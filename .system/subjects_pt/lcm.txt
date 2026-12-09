@@ -1,0 +1,23 @@
+Escreva uma função que recebe dois unsigned int como parâmetros e retorna o
+MMC (LCM) calculado desses parâmetros.
+
+O MMC (Mínimo Múltiplo Comum, em inglês LCM - Lowest Common Multiple) de dois
+inteiros não nulos é o menor inteiro positivo divisível por ambos os inteiros.
+
+Um MMC pode ser calculado de duas formas:
+
+- Você pode calcular todos os múltiplos de cada inteiro até encontrar um múltiplo
+comum diferente de 0
+
+- Você pode usar o MDC (Máximo Divisor Comum, em inglês HCF - Highest Common
+Factor) desses dois inteiros e calcular da seguinte forma:
+
+    LCM(x, y) = | x * y | / HCF(x, y)
+
+ | x * y | significa "Valor absoluto do produto de x por y"
+
+Se pelo menos um dos inteiros for nulo, o MMC é igual a 0.
+
+Sua função deve ter o seguinte protótipo:
+
+ unsigned int    lcm(unsigned int a, unsigned int b);

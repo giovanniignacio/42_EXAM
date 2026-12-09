@@ -1,0 +1,6 @@
+Nome do exercício : only_z
+Arquivos esperados : only_z.c
+Funções permitidas : write
+--------------------------------------------------------------------------------
+
+Escreva um programa que exibe um caractere 'z' na saída padrão.

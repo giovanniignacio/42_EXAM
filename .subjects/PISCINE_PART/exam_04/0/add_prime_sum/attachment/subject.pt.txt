@@ -1,0 +1,23 @@
+Nome do exercício : add_prime_sum
+Arquivos esperados : add_prime_sum.c
+Funções permitidas : write, exit
+--------------------------------------------------------------------------------
+
+Escreva um programa que receba um inteiro positivo como argumento e exiba a soma
+de todos os números primos menores ou iguais a ele, seguida de uma quebra de
+linha (\n).
+
+Se o número de argumentos não for 1, ou se o argumento não for um número
+positivo, apenas exiba 0 seguido de uma quebra de linha (\n).
+
+Sim, os exemplos estão corretos.
+
+Exemplos:
+
+$>./add_prime_sum 5
+10
+$>./add_prime_sum 7 | cat -e
+17$
+$>./add_prime_sum | cat -e
+0$
+$>

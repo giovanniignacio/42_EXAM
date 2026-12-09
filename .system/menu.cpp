@@ -303,7 +303,7 @@ int exam::stud_menu(void)
         std::cout << WHITE << BOLD << "    |  Piscine PART  |" << RESET << BOLD << std::endl
                   << "     \\ ------------ /" << std::endl
                   << std::endl
-                  << LIME << "            â€¢           " << std::endl;
+                  << LIME << "            •           " << std::endl;
         std::cout << WHITE << BOLD << "    |  Student PART  |" << std::endl;
         std::cout << std::endl
                   << LIME << "            2" << RESET << WHITE << BOLD << std::endl
@@ -348,16 +348,19 @@ int exam::piscine_menu(void)
                   << RED << "   BACK" << RESET << WHITE << BOLD << " to menu with " << RED << "0" << RESET << std::endl;
         std::cout << LIME << BOLD << "            " << RESET << std::endl
                   << std::endl
-                  << LIME << "            â€¢           " << std::endl
+                  << LIME << "            •           " << std::endl
                   << WHITE << BOLD << "    |  Piscine PART  |" << std::endl;
         std::cout << std::endl
                   << LIME << "            1" << RESET << WHITE << BOLD << std::endl
-                  << "       EXAM WEEK 01" << std::endl;
+                  << "       EXAM WEEK 00" << std::endl;
         std::cout << std::endl
                   << LIME << "            2" << RESET << WHITE << BOLD << std::endl
-                  << "       EXAM WEEK 02" << std::endl;
+                  << "       EXAM WEEK 01" << std::endl;
         std::cout << std::endl
                   << LIME << "            3" << RESET << WHITE << BOLD << std::endl
+                  << "       EXAM WEEK 02" << std::endl;
+        std::cout << std::endl
+                  << LIME << "            4" << RESET << WHITE << BOLD << std::endl
                   << "       EXAM FINAL" << std::endl;
         std::cout << RESET << BOLD << std::endl
                   << "     \\ ------------ /" << std::endl
@@ -373,8 +376,13 @@ int exam::piscine_menu(void)
                   << "            ";
         if (!std::getline(std::cin, choice))
             sigd();
-        if (choice != "1" && choice != "2" && choice != "3" && choice != "0")
+        if (choice != "1" && choice != "2" && choice != "3" && choice != "4" && choice != "0")
             choice = "-1";
     }
-    return (atoi(choice.c_str()));
+    // 1 = Week 00 (interno 5), 2 = Week 01, 3 = Week 02, 4 = Final (exam_03)
+    if (choice == "1")
+        return (5);
+    if (choice == "0")
+        return (0);
+    return (atoi(choice.c_str()) - 1);
 }

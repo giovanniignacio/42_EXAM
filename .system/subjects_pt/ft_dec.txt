@@ -1,0 +1,10 @@
+Nome do exercício : ft_dec
+Arquivos esperados : ft_dec.c
+Funções permitidas : None
+--------------------------------------------------------------------------------
+
+Escreva uma função que decremente em um o valor apontado pelo seu parâmetro.
+
+Sua função deve ser declarada da seguinte forma:
+
+void	ft_dec(int *nbr);

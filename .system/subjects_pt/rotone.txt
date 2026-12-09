@@ -1,0 +1,28 @@
+Nome do exercício : rotone
+Arquivos esperados : rotone.c
+Funções permitidas : write
+--------------------------------------------------------------------------------
+
+Escreva um programa que recebe uma string e a exibe, substituindo cada uma de
+suas letras pela seguinte na ordem alfabética.
+
+'z' vira 'a' e 'Z' vira 'A'. Maiúsculas e minúsculas permanecem inalteradas.
+
+A saída será seguida de um \n.
+
+Se o número de argumentos não for 1, o programa exibe \n.
+
+Exemplo:
+
+$>./rotone "abc"
+bcd
+$>./rotone "Les stagiaires du staff ne sentent pas toujours tres bon." | cat -e
+Mft tubhjbjsft ev tubgg of tfoufou qbt upvkpvst usft cpo.$
+$>./rotone "AkjhZ zLKIJz , 23y " | cat -e
+BlkiA aMLJKa , 23z $
+$>./rotone | cat -e
+$
+$>
+$>./rotone "" | cat -e
+$
+$>

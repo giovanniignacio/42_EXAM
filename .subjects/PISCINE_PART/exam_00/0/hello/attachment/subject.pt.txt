@@ -1,0 +1,14 @@
+Nome do exercício : hello
+Arquivos esperados : hello.c
+Funções permitidas : write
+--------------------------------------------------------------------------------
+
+Escreva um programa que exibe "Hello World!" seguido de um \n.
+
+Exemplo:
+
+$>./hello
+Hello World!
+$>./hello | cat -e
+Hello World!$
+$>

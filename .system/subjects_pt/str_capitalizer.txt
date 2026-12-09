@@ -1,0 +1,27 @@
+Nome do exercício : str_capitalizer
+Arquivos esperados : str_capitalizer.c
+Funções permitidas : write
+--------------------------------------------------------------------------------
+
+Escreva um programa que recebe uma ou várias strings e, para cada argumento,
+coloca em maiúscula o primeiro caractere de cada palavra (se for uma letra,
+obviamente), coloca o restante em minúsculas e exibe o resultado na saída padrão,
+seguido de um \n.
+
+Uma "palavra" é definida como uma parte da string delimitada por espaços/tabulações
+ou pelo início/fim da string. Se uma palavra tiver apenas uma letra, ela deve
+ficar em maiúscula.
+
+Se não houver argumentos, o programa deve exibir \n.
+
+Exemplo:
+
+$> ./str_capitalizer | cat -e
+$
+$> ./str_capitalizer "Premier PETIT TesT" | cat -e
+Premier Petit Test$
+$> ./str_capitalizer "DeuxiEmE tEST uN PEU moinS  facile" "   attention C'EST pas dur QUAND mEmE" "ALLer UN DeRNier 0123456789pour LA rouTE    E " | cat -e
+Deuxieme Test Un Peu Moins  Facile$
+   Attention C'est Pas Dur Quand Meme$
+Aller Un Dernier 0123456789pour La Route    E $
+$>

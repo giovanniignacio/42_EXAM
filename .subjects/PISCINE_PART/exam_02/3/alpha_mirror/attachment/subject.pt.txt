@@ -1,0 +1,27 @@
+Nome do exercício : alpha_mirror
+Arquivos esperados : alpha_mirror.c
+Funções permitidas : write
+--------------------------------------------------------------------------------
+
+Escreva um programa chamado alpha_mirror que receba uma string e exiba essa
+string após substituir cada caractere alfabético pelo caractere alfabético
+oposto, seguida de uma quebra de linha (\n).
+
+'a' vira 'z', 'Z' vira 'A'
+'d' vira 'w', 'M' vira 'N'
+
+e assim por diante.
+
+A caixa (maiúscula/minúscula) não é alterada.
+
+Se o número de argumentos não for 1, exiba apenas uma quebra de linha (\n).
+
+Exemplos:
+
+$>./alpha_mirror "abc"
+zyx
+$>./alpha_mirror "My horse is Amazing." | cat -e
+Nb slihv rh Znzarmt.$
+$>./alpha_mirror | cat -e
+$
+$>

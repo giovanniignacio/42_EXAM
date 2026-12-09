@@ -1,0 +1,12 @@
+Nome do exercício : ft_strrev
+Arquivos esperados : ft_strrev.c
+Funções permitidas : 
+--------------------------------------------------------------------------------
+
+Escreva uma função que inverte uma string (in-place, ou seja, na própria string).
+
+Ela deve retornar o seu parâmetro.
+
+Sua função deve ser declarada da seguinte forma:
+
+char    *ft_strrev(char *str);

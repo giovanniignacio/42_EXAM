@@ -1,0 +1,27 @@
+Nome do exercício : str_maxlenoc
+Arquivos esperados : str_maxlenoc.c
+Funções permitidas : write, malloc, free
+--------------------------------------------------------------------------------
+
+Escreva um programa que recebe n strings como parâmetros e exibe,
+seguida de uma quebra de linha (\n), a maior sequência de caracteres
+contida em todos os parâmetros passados. Se várias sequências corresponderem,
+será exibida a que aparece primeiro no primeiro parâmetro.
+Note que "" está necessariamente contida em todas as strings.
+
+Se nenhum parâmetro for passado, o programa deve exibir '\n'.
+
+Sejam A e B strings de caracteres. Dizemos que A está contida
+em B se A for uma substring de B ou se A e B forem idênticas.
+
+Exemplos:
+$>./str_maxlenoc ab bac abacabccabcb
+a
+$>./str_maxlenoc bonjour salut bonjour bonjour
+u
+$>./str_maxlenoc xoxAoxo xoxAox  oxAox oxo  A ooxAoxx oxooxo Axo | cat -e
+$
+$>./str_maxlenoc bosdsdfnjodur atehhellosd afkuonjosurafg headfgllosf fghellosag afdfbosnjourafg
+os
+$>./str_maxlenoc | cat -e
+$

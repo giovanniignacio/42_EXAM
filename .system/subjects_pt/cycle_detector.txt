@@ -1,0 +1,28 @@
+Nome do exercício : cycle_detector
+Arquivos esperados : cycle_detector.c
+Funções permitidas : malloc, free
+--------------------------------------------------------------------------------
+
+Crie uma função chamada cycle_detector que receba um const t_list *list
+como argumento e verifique se a lista encadeada fornecida contém ciclos.
+
+Um ciclo ocorre quando você passa pelo menos duas vezes pelo mesmo elo ao
+percorrer uma lista encadeada.
+
+Esta função deve retornar 1 se detectar um ciclo dentro da lista encadeada
+fornecida; caso contrário, retorna 0.
+
+Esta função deve ter o seguinte protótipo:
+
+    int        cycle_detector(const t_list *list)
+
+O tipo t_list é:
+
+    typedef struct     s_list
+    {
+        int            data;
+        struct s_list  *next;
+    }                  t_list;
+
+Este tipo estará incluído em um header chamado "list.h". Você não precisa
+entregar o seu "list.h"; usaremos o nosso durante a avaliação.

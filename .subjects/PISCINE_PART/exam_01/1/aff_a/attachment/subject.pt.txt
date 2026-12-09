@@ -1,0 +1,21 @@
+Nome do exercício : aff_a
+Arquivos esperados : aff_a.c
+Funções permitidas : write
+--------------------------------------------------------------------------------
+
+Escreva um programa que receba uma string e exiba o primeiro caractere 'a' que
+encontrar nela, seguido de uma quebra de linha (\n). Se não houver nenhum
+caractere 'a' na string, o programa apenas escreve uma quebra de linha (\n). Se
+o número de parâmetros não for 1, o programa exibe 'a' seguido de uma quebra de
+linha (\n).
+
+Exemplo:
+
+$> ./aff_a "abc" | cat -e
+a$
+$> ./aff_a "dubO a POIL" | cat -e
+a$
+$> ./aff_a "zz sent le poney" | cat -e
+$
+$> ./aff_a | cat -e
+a$

@@ -10,7 +10,7 @@ std::map<int, exercise> exam::list_dir(void)
     if (student)
         path = ".subjects/STUD_PART/exam_0" + std::to_string(exam_number) + "/" + std::to_string(level) + "/";
     else
-        path = ".subjects/PISCINE_PART/exam_0" + std::to_string(exam_number) + "/" + std::to_string(level) + "/";
+        path = ".subjects/PISCINE_PART/" + piscine_dir() + "/" + std::to_string(level) + "/";
 
     DIR *dir = opendir(path.c_str());
     std::string folder;
@@ -41,7 +41,7 @@ std::string exam::get_path(void)
     if (student)
         path_exam = ".subjects/STUD_PART/exam_0" + std::to_string(exam_number) + "/" + std::to_string(level) + "/" + current_ex->get_name() + "/";
     else
-        path_exam = ".subjects/PISCINE_PART/exam_0" + std::to_string(exam_number) + "/" + std::to_string(level) + "/" + current_ex->get_name() + "/";
+        path_exam = ".subjects/PISCINE_PART/" + piscine_dir() + "/" + std::to_string(level) + "/" + current_ex->get_name() + "/";
     return (path_exam);
 }
 
@@ -65,6 +65,8 @@ void exam::set_max_lvl(void)
     {
         if (exam_number == 3)
             level_max = 15;
+        else if (exam_number == 5)
+            level_max = 6;
         else
             level_max = 8;
     }
@@ -77,11 +79,13 @@ void exam::set_max_time(void)
         time_max = 180;
     else
     {
-        if (exam_number == 4)
+        if (exam_number == 3)
             time_max = 480;
         else
             time_max = 240;
     }
+    if (getenv("EXAM_TIME") && atoi(getenv("EXAM_TIME")) > 0)
+        time_max = atoi(getenv("EXAM_TIME"));
 }
 
 void exam::explanation(void)
@@ -95,6 +99,7 @@ void exam::explanation(void)
     std::cout << "     ⚠️  You have to work from a new window to keep this one \x1B[32mavailable\e[97m\e[1m\n"
               << std::endl;
     std::cout << "     📝 A random subject named \x1B[32msubject.en.txt\e[97m\e[1m will be generated" << std::endl;
+    std::cout << "         🇧🇷 Versao em portugues: \x1B[32msubjects/subject.pt.txt\e[97m\e[1m" << std::endl;
     std::cout << "         > You must write your file (example.c) in the assign folder (see subject)," << std::endl;
     std::cout << "           this folder must be in folder: \x1B[32mrendu\e[97m\e[1m" << std::endl
               << std::endl;
@@ -144,7 +149,7 @@ void exam::ask_param(void)
         if (student)
             std::cout << LIME << BOLD << "       EXAM RANK 0" << exam_number << RESET << std::endl;
         else
-            std::cout << LIME << BOLD << "       EXAM WEEK 0" << exam_number << RESET << std::endl;
+            std::cout << LIME << BOLD << "       " << exam_label() << RESET << std::endl;
         std::cout << "   Confirm" << BOLD << WHITE << " Registration" << RESET << "?" << std::endl
                   << "          (y/n)" << std::endl
                   << "            ";
@@ -176,7 +181,7 @@ void exam::ask_param(void)
     std::cout << "You're connected " << LIME << username << RESET << "!" << std::endl;
     std::cout << "You can log out at any time. If this program tells you you earned points,\nthen they will be counted whatever happens.\n"
               << std::endl;
-    std::cout << BOLD << WHITE << "You are about to start the project " << LIME << BOLD << "ExamRank0" << exam_number << BOLD << WHITE << ", in " << MAGENTA << "REAL" << BOLD << WHITE << " mode, at level " << YELLOW << level << BOLD << WHITE << "." << RESET << std::endl;
+    std::cout << BOLD << WHITE << "You are about to start the project " << LIME << BOLD << exam_label() << BOLD << WHITE << ", in " << MAGENTA << "REAL" << BOLD << WHITE << " mode, at level " << YELLOW << level << BOLD << WHITE << "." << RESET << std::endl;
     std::cout << WHITE << BOLD << "You would have " << LIME << BOLD << (time_max / 60) << "hrs " << BOLD << WHITE << "to complete this project." << RESET << std::endl
               << "Press a key to start exam 🏁" << std::endl;
     if (!std::getline(std::cin, enter))
@@ -201,7 +206,7 @@ exam::exam(void) : exam_grade(0), level(0), level_max(0), failures(0), student(f
 	vip = 0;
     username = getenv("USER");
     load_settings();
-	system("curl https://user.grademe.fr/vip_list > .system/vip_list 2> /dev/null");
+	/* vip_list desativado */
 	std::ifstream vip_list(".system/vip_list");
 	std::string line;
 
@@ -275,4 +280,23 @@ int exam::get_potential_points(int lvl)
         return 6;
     }
     return level_per_ex_save;
+}
+// ==> Pasta da piscina (Week 00 usa o numero interno 5)
+std::string exam::piscine_dir(void)
+{
+    if (exam_number == 5)
+        return ("exam_00");
+    return ("exam_0" + std::to_string(exam_number));
+}
+
+// ==> Nome do exame para exibir
+std::string exam::exam_label(void)
+{
+    if (student)
+        return ("EXAM RANK 0" + std::to_string(exam_number));
+    if (exam_number == 5)
+        return ("EXAM WEEK 00");
+    if (exam_number == 3)
+        return ("EXAM FINAL");
+    return ("EXAM WEEK 0" + std::to_string(exam_number));
 }

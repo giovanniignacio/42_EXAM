@@ -1,0 +1,6 @@
+Nome do exercício : occ_a
+Arquivos esperados : occ_a.c
+Funções permitidas : write
+--------------------------------------------------------------------------------
+
+Escreva um programa que recebe uma string e exibe o número de vezes que o caractere 'a' aparece nela, seguido de uma quebra de linha (\n). Se o número de argumentos não for 1, o programa exibe uma quebra de linha (\n).

@@ -2,7 +2,7 @@
 #!/bin/bash
 source ../../../main/colors.sh
 file1=flood_fill.c
-file2=../../../../rendu/flood_fill/flood_fill.c
+file2=../../../../../rendu/flood_fill/flood_fill.c
 
 # Compile reference and student code
 gcc -Wall -Wextra -Werror -o ref.out "$file1" main.c 

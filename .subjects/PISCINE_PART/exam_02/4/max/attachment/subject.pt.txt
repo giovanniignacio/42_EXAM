@@ -1,0 +1,15 @@
+Nome do exercício : max
+Arquivos esperados : max.c
+Funções permitidas : 
+--------------------------------------------------------------------------------
+
+Escreva a seguinte função:
+
+int		max(int* tab, unsigned int len);
+
+O primeiro parâmetro é um array de int, o segundo é o número de elementos do
+array.
+
+A função retorna o maior número encontrado no array.
+
+Se o array estiver vazio, a função retorna 0.

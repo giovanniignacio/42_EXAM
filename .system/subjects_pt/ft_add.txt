@@ -1,0 +1,10 @@
+Nome do exercício : ft_add
+Arquivos esperados : ft_add.c
+Funções permitidas : None
+--------------------------------------------------------------------------------
+
+Escreva uma função que retorne o resultado de uma operação aritmética sobre seus dois parâmetros inteiros.
+
+Sua função deve ser declarada da seguinte forma:
+
+int	ft_add(int a, int b);

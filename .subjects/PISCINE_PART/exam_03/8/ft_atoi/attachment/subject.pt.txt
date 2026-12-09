@@ -1,0 +1,14 @@
+Nome do exercício : ft_atoi
+Arquivos esperados : ft_atoi.c
+Funções permitidas : None
+--------------------------------------------------------------------------------
+
+Escreva uma função que converta o argumento string str em um inteiro (tipo int)
+e o retorne.
+
+Ela funciona de forma muito parecida com a função padrão atoi(const char *str);
+consulte o man.
+
+Sua função deve ser declarada da seguinte forma:
+
+int	ft_atoi(const char *str);

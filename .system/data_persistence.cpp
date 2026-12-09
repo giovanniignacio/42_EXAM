@@ -69,7 +69,7 @@ void exam::restore_data(void)
         if (backup.student)
             std::cout << WHITE << BOLD << "        EXAMRANK " << LIME << "0" << backup.exam_number << WHITE << std::endl;
         else
-            std::cout << WHITE << BOLD << "        EXAMWEEK " << LIME << "0" << backup.exam_number << WHITE << std::endl;
+            std::cout << WHITE << BOLD << "        " << LIME << backup.exam_label() << WHITE << std::endl;
         std::cout << "    CURRENT EX: " << LIME << backup.current_ex->get_name() << RESET << std::endl;
         std::cout << RED << "    " << remaining_time(backup.end_time) << std::endl;
         std::cout << RED << "           left" << std::endl

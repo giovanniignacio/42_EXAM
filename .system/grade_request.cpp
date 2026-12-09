@@ -64,11 +64,11 @@ void exam::end_exam()
         else
             tmp = "bash .system/data_sender.sh \"exam_success_end: examweek0" + std::to_string(exam_number) + "\"";
         system(tmp.c_str());
-        std::cout << WHITE << BOLD << "🥳 Congratulation! You have finished the Exam Rank 0" << exam_number << " !" << std::endl;
+        std::cout << WHITE << BOLD << "🥳 Congratulation! You have finished the " << exam_label() << " !" << std::endl;
     }
     else
     {
-        std::cout << WHITE << BOLD << "🙁 You have finished the Exam Rank 0" << exam_number << ", " << RED << BOLD << "after using " << using_cheatcode << " cheat command..." << WHITE << BOLD << std::endl;
+        std::cout << WHITE << BOLD << "🙁 You have finished the " << exam_label() << ", " << RED << BOLD << "after using " << using_cheatcode << " cheat command..." << WHITE << BOLD << std::endl;
         if (student)
             tmp = "bash .system/data_sender.sh \"exam_success_cheat" + std::to_string(using_cheatcode) + ": examrank0" + std::to_string(exam_number) + "\"";
         else
@@ -78,7 +78,7 @@ void exam::end_exam()
     std::cout << "Want to check out the creator's Github?" << std::endl
               << "Scan this QRCode to visit mmheidat's Github 👋" << std::endl
               << std::endl;
-    system("curl -s https://qrenco.de/https://github.com/mmheidat");
+    /* qrcode desativado */
     std::cout << std::endl
               << "Opening Github repository? (y/n)" << std::endl;
     char c;
@@ -177,12 +177,20 @@ void exam::grade_request(bool i)
         }
     }
 
-    int tester_ret;
+    // Verificacoes extras: norminette + funcoes proibidas
+    remove("traceback");
+    std::string extra_cmd = "bash .system/extra_checks.sh \"" + get_path() + "\" \"" + current_ex->get_name() + "\"";
+    int extra_ret = system(extra_cmd.c_str());
+    bool extra_ok = WIFEXITED(extra_ret) && WEXITSTATUS(extra_ret) == 0;
+
+    int tester_ret = 1;
     // Detect new-format testers by checking if they reference colors.sh.
     // New-format testers use exit 0/1 and must run from their original subject directory.
     // Old-format testers explicitly cd into .system/grading/ in their script body.
     bool new_format = (system("grep -q 'colors.sh' .system/grading/tester.sh 2>/dev/null") == 0);
-    if (student || new_format)
+    if (!extra_ok)
+        ; // reprovado nas verificacoes extras: nao roda o tester (mantem o traceback)
+    else if (student || new_format)
     {
         // New-format testers run from their original subject directory so that relative paths
         // like '../../../../rendu/' and '../../../main/colors.sh' resolve correctly.
@@ -199,7 +207,7 @@ void exam::grade_request(bool i)
 
     // Old-format testers signal success by creating a '.system/grading/passed' file.
     // New-format testers signal success via exit code 0.
-    bool tester_passed = file_exists(".system/grading/passed") || (WIFEXITED(tester_ret) && WEXITSTATUS(tester_ret) == 0);
+    bool tester_passed = extra_ok && (file_exists(".system/grading/passed") || (WIFEXITED(tester_ret) && WEXITSTATUS(tester_ret) == 0));
 
     if (tester_passed)
     {

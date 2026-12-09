@@ -1,7 +1,7 @@
 #!/bin/bash
 source ../../../main/colors.sh
 file1=ft_split.c
-file2=../../../../rendu/ft_split/ft_split.c
+file2=../../../../../rendu/ft_split/ft_split.c
 
 
 # 1. test
