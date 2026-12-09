@@ -50,7 +50,9 @@ Durante a prova:
    - `subjects/subject.pt.txt`: versão em português
 2. Crie a pasta do exercício dentro de `rendu/` e escreva sua solução nela (exemplo: `rendu/ft_strlen/ft_strlen.c`).
 3. Quando terminar, digite `grademe` no simulador para corrigir.
-4. Se errar, veja o motivo no arquivo `traceback`.
+4. Se errar, veja o motivo na pasta `traces/`.
+
+📖 **Passo a passo completo: [GUIA.md](GUIA.md)**
 
 ## Opções
 
@@ -63,7 +65,7 @@ Defina estas variáveis de ambiente antes de rodar `make`:
 | `EXAM_NO_FORBIDDEN=1` | Não verifica funções proibidas |
 
 ## Cheat codes
-(Não funcionam no exame real da 42!)
+(Não funcionam no exame real da 42!) Ative antes com o comando `settings`, opção 2.
 
 **remove_grade_time**: remove o tempo de espera entre as correções.
 **force_success**: aprova o exercício atual automaticamente.
